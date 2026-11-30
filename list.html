@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Sprint - 전체 할 일 목록</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Team Sprint</h1>
+      <p id="current-user-banner">접속 정보를 불러오는 중...</p>
+      <nav>
+        <a href="index.html">할 일 등록</a>
+        <a href="list.html" class="active">전체 목록</a>
+        <a href="stat.html">달성률 통계</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="tab-btn active" onclick="filterTasks('전체', this)">전체</button>
+        <button class="tab-btn" onclick="filterTasks('자료조사', this)">자료조사</button>
+        <button class="tab-btn" onclick="filterTasks('PPT제작', this)">PPT제작</button>
+        <button class="tab-btn" onclick="filterTasks('발표준비', this)">발표준비</button>
+        <button class="tab-btn" onclick="filterTasks('기타', this)">기타</button>
+      </div>
+
+      <div id="loading" class="loading">데이터를 불러오는 중입니다...</div>
+      <div id="task-list" class="task-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', loadTasksForList);
+  </script>
+</body>
+</html>
