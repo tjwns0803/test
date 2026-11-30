@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Sprint - 프로젝트 달성률 통계</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Team Sprint</h1>
+      <p id="stat-project-title">프로젝트 달성률 리포트</p>
+      <nav>
+        <a href="index.html">할 일 등록</a>
+        <a href="list.html">전체 목록</a>
+        <a href="stat.html" class="active">달성률 통계</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h2>전체 프로젝트 달성률</h2>
+      <div class="progress-wrapper">
+        <div class="progress-text" id="percent-text">0%</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+        <p class="sub-info" id="count-info">총 0개 중 0개 완료</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>파트별 작업 현황</h2>
+      <div id="part-stats" class="part-stats"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', loadStats);
+  </script>
+</body>
+</html>
