@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Sprint - 프로젝트 참여 및 등록</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Team Sprint</h1>
+      <p>우리 조 팀플 일정 & 진척도 관리</p>
+      <nav>
+        <a href="index.html" class="active">할 일 등록</a>
+        <a href="list.html">전체 목록</a>
+        <a href="stat.html">달성률 통계</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h2>1. 프로젝트 입장 정보</h2>
+      <div class="form-group">
+        <label>프로젝트명 (조장이 만든 이름)</label>
+        <input type="text" id="project-input" placeholder="예: 소프트웨어_2조">
+      </div>
+      <div class="form-group">
+        <label>내 이름</label>
+        <input type="text" id="name-input" placeholder="예: 홍길동">
+      </div>
+      <div class="form-group">
+        <label>내 역할 선택</label>
+        <div class="btn-group" id="role-group">
+          <button type="button" class="select-btn active" data-val="팀원">팀원</button>
+          <button type="button" class="select-btn" data-val="조장">조장 (편집 권한)</button>
+        </div>
+      </div>
+      <button type="button" class="primary-btn" onclick="saveUserSession()">프로젝트 입장 / 정보 저장</button>
+      <p id="session-status" class="status-msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>2. 새로운 할 일 등록</h2>
+      <div class="form-group">
+        <label>담당 파트</label>
+        <div class="btn-group" id="part-group">
+          <button type="button" class="select-btn active" data-val="자료조사">자료조사</button>
+          <button type="button" class="select-btn" data-val="PPT제작">PPT제작</button>
+          <button type="button" class="select-btn" data-val="발표준비">발표준비</button>
+          <button type="button" class="select-btn" data-val="기타">기타</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>할 일 내용</label>
+        <input type="text" id="task-input" placeholder="예: 3번 문항 사례 조사하기">
+      </div>
+      <button type="button" class="primary-btn" onclick="addTask()">시트에 할 일 저장하기</button>
+      <div id="toast-msg" class="toast hidden">시트에 성공적으로 저장되었습니다!</div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
