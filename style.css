@@ -14,10 +14,11 @@ body {
 
 .app-container {
   width: 100%;
-  max-width: 480px;
+  max-width: 900px;  /* PC에서는 넓게 퍼지고, 모바일에서는 꽉 차게 조절됨 */
   min-height: 100vh;
   background: #f4f6f9;
   padding-bottom: 40px;
+  margin: 0 auto;    /* 컴퓨터 화면 중앙에 보기 좋게 정렬 */
 }
 
 header {
@@ -25,6 +26,8 @@ header {
   color: white;
   padding: 20px 16px 0;
   text-align: center;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
 }
 
 header h1 {
@@ -61,7 +64,7 @@ nav a.active {
 .card {
   background: white;
   margin: 16px;
-  padding: 20px;
+  padding: 24px;
   border-radius: 14px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
